@@ -223,8 +223,6 @@ class TimeSeriesData:
         print("\n--- End of Report ---")
 
     def create_date_features(self) -> None:
-        import holidays
-
         year_range = self.df.group_by(self.series_id_col).agg(
             pl.col(self.date_col).min().dt.year().alias("min_year"),
             pl.col(self.date_col).max().dt.year().alias("max_year"),
